@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Strate</title>
+<meta name="description" content="Strate : composer, calculer, régler et imprimer ses drones FPV. Gratuit, en français, hors ligne une fois installée."><meta name="author" content="lopamplemousse">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9ebee" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#15181b" media="(prefers-color-scheme:dark)">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Strate">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="garde" role="dialog" aria-label="Strate"><div class="garde-c"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg><h1>Strate</h1><span class="garde-c6" aria-hidden="true"><i style="background:var(--c-atelier)"></i><i style="background:var(--c-composer)"></i><i style="background:var(--c-regler)"></i><i style="background:var(--c-imprimer)"></i><i style="background:var(--c-ciel)"></i><i style="background:var(--c-apprendre)"></i></span><p class="garde-s">Composer, régler et imprimer ses drones FPV</p><p class="garde-a">Développée par <b>lopamplemousse</b> – Loïc.R</p></div><span class="garde-t">Touche pour entrer</span></div>
+<main id="cpt" hidden><div class="cm"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg><span>Strate</span></div><div class="cboite"></div></main>
+<div id="appli" hidden>
+  <header id="tete">
+    <button class="marque" data-va="atelier" aria-label="Strate, revenir à l’atelier"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg><span>Strate</span></button>
+    <div class="f1"></div>
+    <button class="rond" id="hl" title="Hors ligne" hidden><span class="pt"></span></button>
+    <button class="bexp" id="bexp" data-a="expert" aria-pressed="false" title="Normal : l’essentiel. Expert : toutes les données">Normal</button>
+    <button class="rond" data-va="moi/aide" aria-label="Aide" data-ico="aide"></button>
+    <button class="rond" data-va="moi" aria-label="Mon compte" data-ico="moi"></button>
+  </header>
+  <nav id="nav" aria-label="Rubriques"></nav>
+  <div id="vue"></div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="logo" viewBox="0 0 64 64"><path d="M8 44h48M14 36h36M20 28h24M26 20h12" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/></symbol></defs></svg>
+<script>/* filet de sécurité : si rien ne s'affiche, on recharge une fois depuis le réseau */setTimeout(()=>{try{if(document.getElementById('cpt').hidden&&!document.getElementById('vue').childElementCount&&!sessionStorage.getItem('st:rep')){sessionStorage.setItem('st:rep','1');location.replace(location.pathname+'?r='+Date.now())}}catch(e){}},8000)</script>
+<script src="js/compte.js"></script>
+<script src="js/core.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/installer.js"></script>
+<script src="js/data-composants.js"></script>
+<script src="js/compat.js"></script>
+<script src="js/physique.js"></script>
+<script src="js/drone3d.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/plusmoins.js"></script>
+<script src="js/composer.js"></script>
+<script src="js/cahier.js"></script>
+<script src="js/calculs.js"></script>
+<script src="js/data-reglages.js"></script>
+<script src="js/regler.js"></script>
+<script src="js/cablage.js"></script>
+<script src="js/dossier.js"></script>
+<script src="js/data-impression.js"></script>
+<script src="js/modeles.js"></script>
+<script src="js/data-guides.js"></script>
+<script src="js/guides.js"></script>
+<script src="js/fiches.js"></script>
+<script src="js/fiches2.js"></script>
+<script src="js/imprimer.js"></script>
+<script src="js/bot.js"></script>
+<script src="js/ciel.js"></script>
+<script src="js/data-apprendre.js"></script>
+<script src="js/livret.js"></script>
+<script src="js/apprendre.js"></script>
+<script src="js/atelier.js"></script>
+<script src="js/moi.js"></script>
+<script src="js/maj.js"></script>
+<script src="js/demarre.js"></script>
+</body>
+</html>
