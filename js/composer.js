@@ -42,7 +42,7 @@ const specsN = p => EXPERT() ? specs(p) : specs(p).split(' · ').filter(Boolean)
 const GROUPES = { batterie: [p => p.mah, p => nb(p.mah, 0) + ' mAh', p => p.c], moteur: [p => +String(p.stator).slice(0, 2) * 100 + +String(p.stator).slice(2), p => 'Stator ' + p.stator, p => p.kv], helice: [p => p.d, p => nb(p.d, 2) + ' pouces', p => p.pas * 10 + p.pales] };
 /* ---------- page ---------- */
 PG.composer = s => {
-  const sous = s[0] || 'pieces';
+  const sous = s[0] || 'pieces'; if (sous === 'pieces' && s[1] && NOM_CAT[s[1]]) V.etape = s[1];
   return `<div class="titre"><div class="f1"><h1>Composer</h1><p>Choisis chaque pièce : celles qui ne vont pas avec ton drone se grisent, avec la raison.</p></div></div>
   <div class="onglets" role="tablist">${[['pieces', 'Pièce par pièce'], ['cahier', 'Cahier des charges'], ['calculs', 'Calculs'], ['mes', 'Mes drones']].map(([k, t]) => `<button data-va="composer/${k}" aria-current="${k === sous}">${t}</button>`).join('')}</div>
   ${({ pieces: vuePieces, cahier: vueCahier, calculs: vueCalculs, mes: vueMes })[sous]()}`;

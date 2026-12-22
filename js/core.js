@@ -22,6 +22,7 @@ const I = {
   imprimer: '<path d="M4 19h16M7 19V8h10v11"/><path d="M9 5h6l-1 3h-4z"/><path d="M10 12h4M10 15h4"/>',
   ciel: '<path d="M7 17h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 10a3.5 3.5 0 0 0 1 7Z"/>',
   apprendre: '<path d="M3 8l9-4 9 4-9 4-9-4Z"/><path d="M7 10v5c3 2 7 2 10 0v-5"/>',
+  innover: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/>',
   moi: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
   aide: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>',
   av: '<path d="M9 5l7 7-7 7"/>', ret: '<path d="M15 5l-7 7 7 7"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', ok: '<path d="M5 12.5l4.5 4.5L19 7"/>',
@@ -54,11 +55,11 @@ async function surCle(nom, data) {
 
 /* navigation : #/page/sous-page */
 const PG = {}, V = {};
-const ONGLETS = [['atelier', 'Atelier'], ['composer', 'Composer'], ['regler', 'Régler'], ['imprimer', 'Imprimer'], ['ciel', 'Ciel'], ['apprendre', 'Apprendre']];
+const ONGLETS = [['atelier', 'Atelier'], ['composer', 'Composer'], ['regler', 'Régler'], ['imprimer', 'Imprimer'], ['ciel', 'Ciel'], ['apprendre', 'Apprendre'], ['innover', 'Innover']];
 const route = () => { const h = location.hash.replace(/^#\/?/, '').split('/'); return { p: PG[h[0]] ? h[0] : 'atelier', s: h.slice(1).map(decodeURIComponent) }; };
 /* mode normal ou expert : l'expert voit toutes les données, le normal seulement l'utile */
 const EXPERT = () => !!LS.get('st:expert', false);
-const majExpert = () => { document.body.classList.toggle('expert', EXPERT()); const b = document.getElementById('bexp'); if (b) { b.setAttribute('aria-pressed', EXPERT()); b.textContent = EXPERT() ? 'Expert' : 'Normal'; } };
+const majExpert = () => { document.body.classList.toggle('expert', EXPERT()); const b = document.getElementById('bexp'); if (b) { b.setAttribute('aria-pressed', EXPERT()); b.innerHTML = `<span class="bx-s" aria-hidden="true"><i></i></span><span>Mode expert</span>`; b.title = EXPERT() ? 'Mode expert : toutes les données sont affichées. Clique pour revenir au mode normal.' : 'Mode normal : l’essentiel. Clique pour voir toutes les données.'; } };
 /* onglets : peu d'onglets en haut ; le détail juste dessous seulement si on le demande */
 const ongletsG = (page, G, sous, o = {}) => { const g = G.find(x => x[1].some(y => y[0] === sous)) || G[0];
   return `<div class="onglets" role="tablist">${G.map(x => `<button data-va="${page}/${x[1][0][0]}" aria-current="${x === g}">${x[0]}</button>`).join('')}</div>${o.sousnav !== false && g[1].length > 1 ? `<div class="sousnav" role="tablist">${g[1].map(([k, t]) => `<button data-va="${page}/${k}" aria-pressed="${k === sous}">${t}</button>`).join('')}</div>` : ''}`; };
@@ -111,4 +112,5 @@ function defileurs() {
     maj(); });
 }
 document.addEventListener('page', () => requestAnimationFrame(defileurs));
-ACT.expert = () => { LS.set('st:expert', !EXPERT()); majExpert(); redessine(); toast(EXPERT() ? 'Mode expert : toutes les données sont affichées' : 'Mode normal : l’essentiel seulement'); };
+ACT.expert = () => { LS.set('st:expert', !EXPERT()); majExpert(); redessine(); toast(EXPERT() ? 'Mode expert : toutes les données sont affichées' : 'Mode normal : l’essentiel seulement');
+  if (EXPERT() && !LS.get('st:visite-expert', false) && typeof Visite !== 'undefined') setTimeout(() => Visite.lance('expert'), 400); };

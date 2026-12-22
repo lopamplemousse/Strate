@@ -14,4 +14,6 @@
   document.addEventListener('donnees', () => redessine());
   dessine();
   navigator.storage?.persist?.();
+  // première ouverture : la visite guidée, juste après la page de garde
+  if (!LS.get('st:visite', false)) setTimeout(() => Visite.lance('app'), g ? 2500 : 400);
 })();
