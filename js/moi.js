@@ -54,17 +54,26 @@ function moiEcrire() { const o = V.ecr ||= { t: 'idee', app: 1 }, att = LS.get('
   <form id="fecr"><label for="etx">${o.t === 'bug' ? 'Que s’est-il passé ? Qu’attendais-tu ?' : o.t === 'piece' ? 'Marque, modèle et lien vers sa fiche' : 'Ton message'}</label><textarea id="etx" maxlength="3000" required placeholder="${o.t === 'bug' ? 'Dans Composer, quand je choisis…' : 'J’aimerais…'}">${esc(o.x || '')}</textarea>
   <label for="erep">Pour une réponse, une adresse ou un pseudo (facultatif)</label><input id="erep" maxlength="120" autocomplete="off">
   <label class="r" style="gap:10px;color:var(--ink)"><input type="checkbox" id="eapp" ${o.app ? 'checked' : ''}> Joindre le type d’appareil (${appareil()}) et la version de Strate</label>
-  <div class="btns"><button class="btn" ${V.eenv ? 'disabled' : ''}>${V.eenv ? 'Envoi…' : 'Envoyer'}</button></div></form>
+  <div class="btns"><button class="btn">Envoyer</button></div></form>
   ${att.length ? `<p class="cpt">${att.length} message${att.length > 1 ? 's attendent' : ' attend'} internet : ${att.length > 1 ? 'ils partiront' : 'il partira'} tout seul.</p>` : ''}
   <div class="note" style="margin-top:16px">${ico('info')}<span>Aucun compte n’est joint. Le message passe par un service d’envoi gratuit (FormSubmit) qui le transmet à l’auteur. N’écris rien qui permette de te reconnaître, sauf si tu veux une réponse.</span></div>`; }
 ACT['seg:ecrt'] = v => { V.ecr.t = v; V.ecr.x = $('#etx')?.value; };
-async function envoieMsg(m) { const r = await fetch('https://formsubmit.co/ajax/' + ADR, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: 'Strate : ' + m.type, Type: m.type, Message: m.msg, Reponse: m.rep || 'aucune', Appareil: m.app || 'non indiqué', Version: m.v, _template: 'box', _captcha: 'false' }) }); if (!r.ok) throw Error(r.status); return r.json(); }
+const CLE_W3F = ''; // clé publique Web3Forms de l'adresse : faite pour être visible, elle ne donne accès à rien
+async function envoieMsg(m) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 9000);
+  try {
+    const r = CLE_W3F ? await fetch('https://api.web3forms.com/submit', { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: CLE_W3F, subject: 'Strate : ' + m.type, from_name: 'Strate', Type: m.type, message: m.msg, Reponse: m.rep || 'aucune', Appareil: m.app || 'non indiqué', Version: m.v, botcheck: false }) })
+      : await fetch('https://formsubmit.co/ajax/e1e5bd051cdadf50bf8d298c7ebc8477', { method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ _subject: 'Strate : ' + m.type, Type: m.type, Message: m.msg, Reponse: m.rep || 'aucune', Appareil: m.app || 'non indiqué', Version: m.v, _template: 'box', _captcha: 'false' }) });
+    const j = await r.json().catch(() => ({})); if (!r.ok || j.success === false || j.success === 'false') throw Error(j.message || r.status); return j;
+  } finally { clearTimeout(t); }
+}
 document.addEventListener('submit', async e => { if (e.target.id !== 'fecr') return; e.preventDefault(); const msg = $('#etx').value.trim(); if (msg.length < 5) return toast('Écris quelques mots de plus');
   const m = { type: { bug: 'Bug', idee: 'Idée', piece: 'Pièce à ajouter', autre: 'Autre' }[V.ecr.t], msg, rep: $('#erep').value.trim(), app: $('#eapp').checked ? appareil() : '', v: 'Strate ' + VERSION };
-  if (!navigator.onLine) { LS.set('st:msgs', [...LS.get('st:msgs', []), m]); V.ecr = null; toast('Pas d’internet : le message partira tout seul plus tard'); return redessine(); }
-  V.eenv = 1; redessine(); try { await envoieMsg(m); V.ecr = null; toast('Message envoyé, merci'); } catch { LS.set('st:msgs', [...LS.get('st:msgs', []), m]); toast('Envoi impossible pour l’instant : il repartira tout seul'); } V.eenv = 0; redessine(); });
-async function videMsgs() { const L = LS.get('st:msgs', []); if (!L.length || !navigator.onLine) return; const reste = []; for (const m of L) { try { await envoieMsg(m); } catch { reste.push(m); } } LS.set('st:msgs', reste); if (reste.length < L.length) toast('Tes messages en attente sont partis'); }
-addEventListener('online', videMsgs); setTimeout(videMsgs, 6000);
+  /* l'envoi se fait en arrière-plan : rien n'attend, et sans réseau le message part plus tard tout seul */
+  LS.set('st:msgs', [...LS.get('st:msgs', []), { ...m, t: Date.now() }]); V.ecr = null; toast('Merci, ton message est enregistré'); redessine(); videMsgs(); });
+let envMsg = 0;
+async function videMsgs() { const L = LS.get('st:msgs', []); if (envMsg || !L.length || !navigator.onLine) return; envMsg = 1; const reste = []; for (const m of L) { try { await envoieMsg(m); } catch { reste.push(m); } } const n = LS.get('st:msgs', []).filter(x => !L.some(y => y.t === x.t && y.msg === x.msg)); LS.set('st:msgs', [...reste, ...n]); envMsg = 0; if (reste.length < L.length) toast('Tes messages en attente sont partis'); }
+addEventListener('online', videMsgs); setTimeout(videMsgs, 6000); setInterval(videMsgs, 120000);
 const moiApropos = () => `<div class="txt"><h2>Strate</h2><p>Composer, calculer, régler et imprimer ses drones FPV. Gratuit, en français, hors ligne une fois installée. Par lopamplemousse, l’auteur de Magma.</p>
   <p>Catalogue : ${NB_PIECES} pièces, ${Object.keys(CLASSES).length} catégories de drones, du tiny whoop à l’X-Class. Version ${VERSION}.</p>
   <h3>Sources et licences</h3><ul><li>Rendu 3D : three.js (licence MIT).</li><li>Formes 3D : Manifold (licence Apache 2.0).</li><li>Police : Archivo (licence SIL Open Font).</li><li>Météo : Open-Meteo (données CC BY 4.0), indice Kp : NOAA SWPC.</li><li>Réglages : documentation de Betaflight, ExpressLRS et des fabricants, résumée et reformulée.</li></ul>

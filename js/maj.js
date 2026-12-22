@@ -1,6 +1,7 @@
 // Strate, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications, comme dans Magma. Tout se passe sur l'appareil.
-const VERSION = 10, NOUVEAU = [
+const VERSION = 11, NOUVEAU = [
+  'Les messages pour proposer une idée partent en arrière-plan, sans attendre.',
   'Accueil : « Enregistrer mon drone » juste à côté de « Réinitialiser ma configuration ».',
   'Le guide en PDF et en PowerPoint est refait avec la nouvelle navigation.',
   'Les fiches sont allégées : plus de documents d’origine, seulement les fiches remises en ordre.',
