@@ -10,7 +10,7 @@ const VISITES = {
     { va: 'imprimer', cible: '#nav [data-va=imprimer]', titre: 'Imprimer en 3D', txt: 'Des centaines de modèles à imprimer, un bot qui dessine une forme à partir d’une phrase ou d’une photo, et les grandes fiches pour bien régler ton imprimante.' },
     { va: 'ciel', cible: '#nav [data-va=ciel]', titre: 'Le ciel', txt: 'Avant de sortir : la météo heure par heure, le vent, et la carte des zones où tu as le droit de voler.' },
     { va: 'apprendre', cible: '#nav [data-va=apprendre]', titre: 'Apprendre', txt: 'Le livret qui explique chaque pièce du drone simplement, des cours et un glossaire pour tous les mots bizarres.' },
-    { va: 'innover', cible: '#nav [data-va=innover]', titre: 'Innover', txt: 'Les choses qui ont l’air dures, rendues simples : drone qui vole tout seul, programmation, tutos interactifs de chaque logiciel, et 31 cartes de course pour Uncrashed.' },
+    { va: 'innover', cible: '#nav [data-va=innover]', titre: 'Innover', txt: 'Les choses qui ont l’air dures, rendues simples : drone qui vole tout seul, programmation, tutos interactifs de chaque logiciel, et 20 cartes de course pour Uncrashed.' },
     { cible: '#bexp', titre: 'Normal ou expert', txt: 'En normal, Strate montre l’essentiel. En expert, toutes les données, pour ceux qui veulent tout régler. Tu peux changer quand tu veux.' },
     { cible: '#tete [data-va=moi]', titre: 'Ton espace', txt: 'Ton compte, ta sauvegarde, l’aide, l’installation de l’app. Et tu peux y relancer cette visite à tout moment.', cta: 'Terminer' },
   ] },

@@ -1,11 +1,12 @@
 // Strate, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications, comme dans Magma. Tout se passe sur l'appareil.
-const VERSION = 13, NOUVEAU = [
+const VERSION = 14, NOUVEAU = [
+  '20 cartes Uncrashed refaites de zéro : un paquebot à visiter pièce par pièce, un hôtel à atrium, une tour, un centre commercial, une cathédrale, un château, une aréna, un lycée, une gare, une usine… Des chemins qui se croisent, des montées et des plongeons d’étage, dedans comme dehors.',
   'Strate s’installe enfin sur ordinateur à côté de Magma, sans se faire passer pour elle.',
   'Masque DJI N3 sur PC : un seul bouton pour télécharger l’app, et 3 gestes pour la lancer.',
   'Nouvelle rubrique Innover : des projets pour aller plus loin (vol automatique, programmation, retour à la maison), avec et sans Claude.',
   '11 tutos interactifs, un par logiciel : Betaflight, ExpressLRS, EdgeTX, ESC, ArduPilot, Cura, FreeCAD, Blender, masque DJI N3 sur PC, radio sur PlayStation, cartes Uncrashed.',
-  '37 cartes pour Uncrashed, avec 3 courses chacune (Grand Prix, À rebours, Sprint) : 6 lieux réels de New York et 31 circuits imaginés, avec loopings et slaloms. Plus une fabrique de cartes nouvelles.',
+  'Chaque carte Uncrashed a 3 courses (Grand Prix, À rebours, Sprint), dont 6 lieux réels de New York. Plus une fabrique de cartes nouvelles.',
   'Toutes les apps à installer, avec leur lien officiel.',
   'Une visite guidée à la première ouverture, et une pour le mode expert, à refaire depuis Mon espace.',
   'Le bouton du mode expert est un vrai interrupteur, bien visible.',

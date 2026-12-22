@@ -124,7 +124,7 @@ const APPS = [
     ['blender', 'Blender', 'Modeler des formes libres : figurines, logos, coques.', 'Windows, Mac, Linux', 'https://www.blender.org/download/', 'Marche hors ligne une fois installé.'],
     ['orca', 'OrcaSlicer', 'Un autre trancheur gratuit, très complet, pour beaucoup d’imprimantes.', 'Windows, Mac, Linux', 'https://github.com/SoftFever/OrcaSlicer/releases', 'Marche hors ligne une fois installé.']]],
   ['Simulateurs', [
-    ['uncrashed', 'Uncrashed', 'Simulateur réaliste avec un éditeur de cartes : les 31 cartes de Strate s’y chargent.', 'Windows, Mac (Steam)', 'https://store.steampowered.com/app/1682970/', 'Marche hors ligne une fois installé, en jeu solo.'],
+    ['uncrashed', 'Uncrashed', 'Simulateur réaliste avec un éditeur de cartes : les 20 cartes de Strate s’y chargent.', 'Windows, Mac (Steam)', 'https://store.steampowered.com/app/1682970/', 'Marche hors ligne une fois installé, en jeu solo.'],
     ['liftoff', 'Liftoff', 'Simulateur très connu, beaucoup de circuits et de réglages.', 'Windows, Mac, Linux (Steam)', 'https://store.steampowered.com/app/410340/', 'Marche hors ligne en solo.'],
     ['tryp', 'TRYP FPV', 'Simulateur aux grands décors réalistes.', 'Windows (Steam)', 'https://store.steampowered.com/app/1881200/', 'Marche hors ligne en solo.'],
     ['velocidrone', 'VelociDrone', 'Le simulateur préféré des pilotes de course.', 'Windows, Mac, Linux', 'https://www.velocidrone.com', 'Une connexion est demandée pour le compte et le multijoueur.'],

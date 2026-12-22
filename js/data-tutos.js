@@ -141,7 +141,7 @@ const TUTOS = [
 
   { id: 'unc', fam: 'jeu', titre: 'Cartes Strate dans Uncrashed', but: 'Mettre les cartes de Strate dans le jeu et lancer une course chronométrée.', min: 5, col: '#b0668f', ic: 'UN', app: ['https://store.steampowered.com/app/1682970/', 'Uncrashed sur Steam'],
     fen: { app: 'Explorateur de fichiers', col: '#1f2430', cote: ['Bureau', 'Téléchargements', 'Documents', 'Ce PC'] },
-    fin: 'Tes cartes sont dans le jeu. Les 31 cartes et la fabrique sont dans Innover › Cartes Uncrashed.',
+    fin: 'Tes cartes sont dans le jeu. Les 20 cartes et la fabrique sont dans Innover › Cartes Uncrashed.',
     e: [
       { t: 'info', titre: 'Comment ça marche', txt: 'Uncrashed range les cartes de son éditeur dans un dossier de ton ordinateur. Une carte, c’est un dossier avec trois fichiers. Strate fabrique ces dossiers ; tu n’as qu’à les déposer au bon endroit.' },
       { t: 'clic', titre: 'Trouver le dossier du jeu', txt: 'Dans la barre d’adresse de l’Explorateur, tu tapes <code>%LOCALAPPDATA%\\Uncrashed</code>.', cons: 'Ouvre le dossier à 17 chiffres : c’est ton identifiant Steam.', fen: { corps: `${fxT('Uncrashed')}<div class="fx-li">${fxB('Saved')}${fxB('76561198000000000')}${fxB('Config')}</div>` }, cible: '76561198000000000', aide: 'Le dossier qui n’est fait que de chiffres.', bravo: 'Note ces 17 chiffres : Strate peut signer tes cartes avec.' },
