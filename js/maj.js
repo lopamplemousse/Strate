@@ -1,6 +1,7 @@
 // Strate, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications, comme dans Magma. Tout se passe sur l'appareil.
-const VERSION = 14, NOUVEAU = [
+const VERSION = 15, NOUVEAU = [
+  'Le guide en PDF et PowerPoint couvre maintenant Innover : projets, tutos interactifs, cartes Uncrashed, apps et masque N3.',
   '20 cartes Uncrashed refaites de zéro : un paquebot à visiter pièce par pièce, un hôtel à atrium, une tour, un centre commercial, une cathédrale, un château, une aréna, un lycée, une gare, une usine… Des chemins qui se croisent, des montées et des plongeons d’étage, dedans comme dehors.',
   'Strate s’installe enfin sur ordinateur à côté de Magma, sans se faire passer pour elle.',
   'Masque DJI N3 sur PC : un seul bouton pour télécharger l’app, et 3 gestes pour la lancer.',
