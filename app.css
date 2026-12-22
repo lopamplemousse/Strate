@@ -337,3 +337,4 @@ body[data-page=innover]{--sec:var(--c-innover)}#nav [data-va=innover] svg{color:
 @media (prefers-reduced-motion:reduce){.vi-trou,.vi-b{transition:none}}
 .moi-vis{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:18px 20px;border-radius:14px;margin-bottom:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--c-moi) 16%,var(--plaque)),var(--plaque));border:1px solid color-mix(in srgb,var(--c-moi) 30%,var(--trait))}.moi-vis b{font-size:19px;display:block}.moi-vis .g{font-size:14.5px;display:block;margin-top:3px}
 .notice-b{min-height:30px;padding:0 6px;font-size:13px;text-decoration:none;color:var(--gris)}.notice-b:hover{color:var(--ink)}
+.n3-dl{margin-top:14px;min-height:52px;padding:0 22px;font-size:16.5px;text-decoration:none}
