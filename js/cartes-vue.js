@@ -2,7 +2,17 @@
 // Les cartes Uncrashed à l'écran : plan vu du dessus (aussi la vignette du jeu), aperçu 3D avec survol, téléchargement.
 const CV = (() => {
   const P = Math.PI, cache = new Map();
-  const scene = id => { if (!cache.has(id)) { const c = CU.CARTES.find(x => x.id === id); cache.set(id, c ? CU.bati(c) : null); } return cache.get(id); };
+  const reelle = id => typeof REELLES !== 'undefined' && REELLES.find(x => x.id === id);
+  const scene = id => { if (!cache.has(id)) { if (reelle(id)) return null; const c = CU.CARTES.find(x => x.id === id); cache.set(id, c ? CU.bati(c) : null); } return cache.get(id); };
+  // les lieux réels : des milliers de bâtiments, chargés depuis unc/<id>.json (gardé dans l'app pour marcher hors ligne)
+  const parRow = {}; Object.entries(UNC.A).forEach(([n, a]) => { if (!parRow[a[0]]) parRow[a[0]] = [n, a[1], a[2]]; });
+  const enCours = new Map();
+  const charge = id => { if (!reelle(id)) return Promise.resolve(scene(id)); if (cache.has(id)) return Promise.resolve(cache.get(id)); if (enCours.has(id)) return enCours.get(id);
+    const m = reelle(id), pr = fetch('unc/' + id + '.json').then(r => { if (!r.ok) throw new Error('carte introuvable'); return r.json(); }).then(d => {
+      const S = UNC.Scene({ heure: d.heure, nuages: d.nuages, graine: 1 });
+      for (const [r, x, y, z, yaw, sx, sy, sz, st] of d.objets) { const a = parRow[r] || ['cubeGris', 'b', '#8a8f96']; S.objets.push({ n: a[0], r, k: a[1], col: a[2], x, y, z, yaw, pitch: 0, roll: 0, sx, sy, sz, struct: !!st, sol: a[1] === 'g' || a[1] === 'e' }); }
+      d.courses.forEach(c => S.course(c.dep, c.portes, c.tours, c.nom)); S.choix(0); S.reel = m; cache.set(id, S); enCours.delete(id); return S; });
+    enCours.set(id, pr); return pr; };
   const ciel = h => h < 6.2 || h > 20.6 ? ['#0b1022', '#141b38'] : h < 8 || h > 18.6 ? ['#f0a46a', '#5e6fa8'] : ['#bcd9f2', '#e9f2fa'];
   const nuit = h => h < 6.2 || h > 20.6;
 
@@ -74,7 +84,7 @@ const CV = (() => {
     const pts = S.pts.slice(1).map(p => new T.Vector3(p[0], p[1], p[2])); pts.pop();
     const courbe = new T.CatmullRomCurve3(pts, true, 'centripetal'), Lc = courbe.getLength();
     sc.add(new T.Mesh(new T.TubeGeometry(courbe, Math.min(1400, pts.length * 60), .18, 6, true), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .55 })));
-    const xs = S.pts.map(p => p[0]), ys = S.pts.map(p => p[1]), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, R = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+    const xs = S.pts.map(p => p[0]), ys = S.pts.map(p => p[1]), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, R = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) * (S.reel ? 1.7 : 1);
     cam.position.set(cx - R * .48, cy - R * .62, R * .4); const ctl = new T.OrbitControls(cam, ren.domElement); ctl.target.set(cx, cy, 0); ctl.enableDamping = true; ctl.maxPolarAngle = P * .49; ctl.update();
     let survol = false, t = 0, raf = 0, avant = performance.now(); const vit = 24;
     const boucle = now => { raf = requestAnimationFrame(boucle); const dt = Math.min((now - avant) / 1000, .05); avant = now;
@@ -95,5 +105,5 @@ const CV = (() => {
     const b = await new Promise(r => plan(S, 1024, 576, { titre }).toBlob(r, 'image/jpeg', .86)), img = new Uint8Array(await b.arrayBuffer());
     return [[nom + '/' + nom + '.json', f.carte], [nom + '/' + nom + '.info', f.info], [nom + '/Thumbnail.jpg', img]]; }
   const zipper = async (lots, nom) => { const z = UNC.zip(lots.flat()); telecharge(nom, z); };
-  return { scene, plan, vignette, monte, fin, get vue() { return vue; }, fichiersDe, zipper, STEAM, nomDossier };
+  return { scene, charge, reelle, plan, vignette, monte, fin, get vue() { return vue; }, fichiersDe, zipper, STEAM, nomDossier };
 })();
