@@ -1,11 +1,14 @@
 // Strate, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications, comme dans Magma. Tout se passe sur l'appareil.
-const VERSION = 11, NOUVEAU = [
+const VERSION = 12, NOUVEAU = [
+  'Nouvelle rubrique Innover : des projets pour aller plus loin (vol automatique, programmation, retour à la maison), avec et sans Claude.',
+  '11 tutos interactifs, un par logiciel : Betaflight, ExpressLRS, EdgeTX, ESC, ArduPilot, Cura, FreeCAD, Blender, masque DJI N3 sur PC, radio sur PlayStation, cartes Uncrashed.',
+  '37 cartes pour Uncrashed, avec 3 courses chacune (Grand Prix, À rebours, Sprint) : 6 lieux réels de New York et 31 circuits imaginés, avec loopings et slaloms. Plus une fabrique de cartes nouvelles.',
+  'Toutes les apps à installer, avec leur lien officiel.',
+  'Une visite guidée à la première ouverture, et une pour le mode expert, à refaire depuis Mon espace.',
+  'Le bouton du mode expert est un vrai interrupteur, bien visible.',
+  'Une notice officielle à côté de chaque pièce dans Composer.',
   'Les messages pour proposer une idée partent en arrière-plan, sans attendre.',
-  'Accueil : « Enregistrer mon drone » juste à côté de « Réinitialiser ma configuration ».',
-  'Le guide en PDF et en PowerPoint est refait avec la nouvelle navigation.',
-  'Les fiches sont allégées : plus de documents d’origine, seulement les fiches remises en ordre.',
-  'Le livret « Comprendre son drone FPV », la page de garde, les couleurs des sections et le mode normal ou expert restent là.',
 ];
 const NOTIF = { tout: 1, maj: 1, ...LS.get('st:notif', {}) }, notifSauve = () => LS.set('st:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';

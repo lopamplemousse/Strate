@@ -1,6 +1,6 @@
 // Strate, par lopamplemousse. Tous droits réservés.
 // Tes photos de pièces : rangées sur cet appareil (IndexedDB), jamais envoyées.
-const MANUELS = { djio4: 'https://www.dji.com/global/o4-air-unit/downloads', djio4pro: 'https://www.dji.com/global/o4-air-unit/downloads', djio3: 'https://www.dji.com/global/o3-air-unit/downloads' };
+const MANUELS = { djio4: 'https://www.dji.com/o4-air-unit/downloads', djio4pro: 'https://www.dji.com/o4-air-unit/downloads', djio3: 'https://www.dji.com/downloads/products/o3-air-unit', rp1: 'https://cdn.shopify.com/s/files/1/0609/8324/7079/files/RP1_User_Manual.pdf' };
 const PH = { db: null, url: {}, ids: new Set(),
   ouvre() { return this.db ||= new Promise((ok, ko) => { const r = indexedDB.open('strate-photos', 1); r.onupgradeneeded = () => r.result.createObjectStore('p'); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); }); },
   async tx(m, f) { const db = await this.ouvre(); return new Promise((ok, ko) => { const t = db.transaction('p', m), s = t.objectStore('p'), r = f(s); t.oncomplete = () => ok(r?.result); t.onerror = () => ko(t.error); }); },

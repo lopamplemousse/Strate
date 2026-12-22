@@ -20,3 +20,4 @@ Après une modification, augmenter `VERSION` dans `js/maj.js` (et la liste `NOUV
 - three.js (MIT), Manifold (Apache 2.0), police Archivo (SIL OFL) : licences dans `lib/` et `fonts/`.
 - Météo : Open-Meteo (CC BY 4.0). Indice Kp : NOAA SWPC.
 - Caractéristiques des pièces : fiches des fabricants, valeurs indicatives.
+- Cartes Uncrashed de lieux réels : empreintes et hauteurs des bâtiments, rues, parcs et rives issues des données ouvertes de la ville de New York ; Central Park : © contributeurs OpenStreetMap (ODbL). Le script de fabrication est dans `outils/cartes_reelles.py`.
