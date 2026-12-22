@@ -1,19 +1,7 @@
 // Strate, par lopamplemousse. Tous droits réservés.
 // Mises à jour automatiques et notifications, comme dans Magma. Tout se passe sur l'appareil.
-const VERSION = 15, NOUVEAU = [
-  'Le guide en PDF et PowerPoint couvre maintenant Innover : projets, tutos interactifs, cartes Uncrashed, apps et masque N3.',
-  '20 cartes Uncrashed refaites de zéro : un paquebot à visiter pièce par pièce, un hôtel à atrium, une tour, un centre commercial, une cathédrale, un château, une aréna, un lycée, une gare, une usine… Des chemins qui se croisent, des montées et des plongeons d’étage, dedans comme dehors.',
-  'Strate s’installe enfin sur ordinateur à côté de Magma, sans se faire passer pour elle.',
-  'Masque DJI N3 sur PC : un seul bouton pour télécharger l’app, et 3 gestes pour la lancer.',
-  'Nouvelle rubrique Innover : des projets pour aller plus loin (vol automatique, programmation, retour à la maison), avec et sans Claude.',
-  '11 tutos interactifs, un par logiciel : Betaflight, ExpressLRS, EdgeTX, ESC, ArduPilot, Cura, FreeCAD, Blender, masque DJI N3 sur PC, radio sur PlayStation, cartes Uncrashed.',
-  'Chaque carte Uncrashed a 3 courses (Grand Prix, À rebours, Sprint), dont 6 lieux réels de New York. Plus une fabrique de cartes nouvelles.',
-  'Toutes les apps à installer, avec leur lien officiel.',
-  'Une visite guidée à la première ouverture, et une pour le mode expert, à refaire depuis Mon espace.',
-  'Le bouton du mode expert est un vrai interrupteur, bien visible.',
-  'Une notice officielle à côté de chaque pièce dans Composer.',
-  'Les messages pour proposer une idée partent en arrière-plan, sans attendre.',
-];
+const VERSION = 16, NOUVEAU = [
+  'L’accueil affiche désormais « Développée par Loïc.R ».'];
 const NOTIF = { tout: 1, maj: 1, ...LS.get('st:notif', {}) }, notifSauve = () => LS.set('st:notif', NOTIF);
 const notifOK = () => typeof Notification !== 'undefined' && Notification.permission === 'granted';
 const notifPossible = () => typeof Notification !== 'undefined' && 'serviceWorker' in navigator;
